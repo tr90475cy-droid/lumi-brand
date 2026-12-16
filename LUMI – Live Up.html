@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>LUMI – Live Up</title>
+<meta name="claude:search" content="Website for LUMI – Live Up, a Nigerian bold luxury streetwear brand. Browse oversized tees, hoodies, cargo pants, caps and two-piece sets in Naira, spin a lookbook wheel, watch a drop countdown, and order through a cart that checks out on WhatsApp. Black, cream and gold look in the style of Fear of God and Off-White.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;600;800&display=swap">
+<style>
+:root{--cream:#F3EBD8;--gold:#E3B23C;--mute:#9b9484;--line:#2a2820;box-sizing:border-box}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#000;color:var(--cream);font:400 16px/1.55 Archivo,system-ui,sans-serif;overflow-x:hidden;padding-top:env(safe-area-inset-top,0px);-webkit-tap-highlight-color:transparent}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+.d{font-family:Anton,Impact,'Arial Narrow',sans-serif;text-transform:uppercase;line-height:.92;font-weight:400}
+button{font:inherit;color:inherit;cursor:pointer}
+.btn{padding:14px 22px;border:1px solid var(--gold);background:none;font-weight:800;font-size:13px;letter-spacing:.1em;text-transform:uppercase;transition:.2s}
+.btn.f,.btn:hover{background:var(--gold);color:#000}
+.wrap{padding:0 5vw}
+section{position:relative}
+h2.d{font-size:clamp(44px,11vw,120px)}
+header{position:fixed;top:env(safe-area-inset-top,0px);left:0;right:0;z-index:60;display:flex;align-items:center;justify-content:space-between;padding:12px 5vw;background:linear-gradient(#000c,#0000)}
+header .b{font-size:26px;background:none;border:0;color:var(--cream)}
+nav{display:flex;gap:18px;align-items:center;font-size:13px;font-weight:600}
+nav a,nav button{background:none;border:0;color:var(--cream);text-decoration:none}
+#chip{color:var(--gold);font-size:12px;min-width:84px;text-align:right}
+#cb{border:1px solid var(--gold);padding:6px 12px;font-weight:800}
+.logo{font-size:clamp(90px,26vw,300px);display:flex;align-items:flex-start;line-height:.85;letter-spacing:.02em}
+.tagI{position:relative;display:inline-block;width:.2em;height:.74em;margin:0 .03em;transform-origin:50% 0;animation:pull 2.8s .3s cubic-bezier(.3,.7,.3,1) both,sway 5s 3.2s ease-in-out infinite}
+.tagI i{position:absolute;inset:0;background:var(--gold);border-radius:.03em .03em .05em .05em}
+.tagI i:before{content:"";position:absolute;top:.05em;left:50%;width:.07em;height:.07em;margin-left:-.035em;background:#000;border-radius:50%}
+.tagI b{position:absolute;left:50%;bottom:100%;width:2px;height:.9em;margin-left:-1px;background:var(--cream);opacity:.8}
+@keyframes pull{0%{transform:translateY(0)}22%{transform:translateY(-.5em) rotate(0)}40%{transform:translateY(-.46em) rotate(12deg)}58%{transform:translateY(-.3em) rotate(-8deg)}78%{transform:translateY(-.04em) rotate(3deg)}100%{transform:none}}
+@keyframes sway{50%{transform:rotate(2.5deg)}}
+#hero{min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding:90px 5vw 50px;overflow:hidden}
+#hero .m{position:absolute;right:2vw;bottom:0;height:88%;opacity:.5}
+#hero .m img{height:100%;width:auto}
+#hero>*:not(.m){position:relative;z-index:2}
+.sub{font-size:clamp(46px,12vw,150px);color:var(--gold);margin:.1em 0 .25em}
+.row{display:flex;gap:12px;flex-wrap:wrap}
+.pin{position:relative}
+.st{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+#drop{height:360vh}#tl{height:420vh}#split{height:420vh}#wheel{height:300vh}
+.big{font-size:clamp(120px,40vw,520px);color:var(--cream);text-align:center;line-height:.85}
+.ph{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 22px;padding:0 5vw;font-size:clamp(14px,3.6vw,26px)}
+.ph span{color:#4d4a40;transition:.3s}.ph span.on{color:var(--gold)}
+.ctr{display:flex;flex-direction:column;justify-content:center;height:100%;gap:18px;padding-top:70px}
+.tlw{display:grid;height:100%;padding-top:70px;align-items:center;justify-items:center}
+.tlw img{height:68svh;max-width:90vw;object-fit:contain;grid-area:1/1}
+
+#tn{grid-area:1/1;align-self:end;justify-self:start;padding:0 5vw 30px;font-size:clamp(34px,9vw,90px)}
+.half{height:50%;position:relative}
+#sc{height:100%;display:grid;place-items:center;perspective:900px;padding-top:50px}
+#h3{position:relative;width:min(40svh,60vw);aspect-ratio:1;transform-style:preserve-3d}
+#h3 img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;backface-visibility:hidden}#h3 .bk{transform:rotateY(180deg)}
+#tk{display:flex;gap:16px;width:max-content;padding:0 5vw;height:100%;align-items:center;will-change:transform}
+.mini{width:min(34vw,170px);flex:none;text-align:center}
+.mini img{width:100%;aspect-ratio:3/4;object-fit:cover}.mini p{font-size:12px;color:var(--mute)}
+#wc{position:absolute;left:50%;top:56%;width:0;height:0}
+.wi{position:absolute;width:112px;text-align:center;left:0;top:0;will-change:transform}
+.wi img{width:92px;aspect-ratio:3/4;object-fit:cover}.wi p{font-size:11px;color:var(--cream)}
+#ring{position:absolute;border:1px dashed var(--line);border-radius:50%;transform:translate(-50%,-50%)}
+.pick{position:relative;width:min(92vw,520px);margin:30px auto;aspect-ratio:1}
+.pick>img{width:100%;height:100%;object-fit:contain}
+.strips{position:absolute;inset:0;display:grid;grid-template-columns:repeat(15,1fr)}
+.strips button{background:none;border:0;transition:.2s}
+.strips button:hover,.strips button.h,.strips button:focus-visible{background:#e3b23c33;box-shadow:0 0 28px #e3b23c99;outline:0}
+#lk{text-align:center;font-size:clamp(34px,8vw,64px);color:var(--gold);min-height:1em}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;padding:30px 5vw}
+@media(min-width:900px){.grid{grid-template-columns:repeat(4,1fr)}}
+.card{border:1px solid var(--line);padding:12px;display:flex;flex-direction:column;gap:8px}
+.art{background:radial-gradient(#2a2412,#0a0a08);aspect-ratio:1;display:grid;place-items:center}.art img{width:100%;height:100%;object-fit:cover}
+.card h3{font-size:22px}.pr{color:var(--gold);font-weight:800}
+.szs{display:flex;gap:6px}.sz{flex:1;padding:8px 0;background:none;border:1px solid var(--line);font-weight:600;font-size:13px}.sz.on{background:var(--cream);color:#000;border-color:var(--cream)}
+.card .btn{width:100%}
+.about{display:grid;gap:30px;padding:14vh 5vw}
+@media(min-width:900px){.about{grid-template-columns:1fr 1fr}}
+.about p{color:#cfc7b4;max-width:60ch;margin-bottom:14px}
+.rv{display:grid;gap:14px;padding:0 5vw 12vh}
+@media(min-width:900px){.rv{grid-template-columns:repeat(4,1fr)}}
+.rv blockquote{border-left:3px solid var(--gold);padding:6px 0 6px 14px;color:#d8d0bd}
+.rv cite{display:block;margin-top:8px;color:var(--gold);font-style:normal;font-size:13px;font-weight:600}
+.ig{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;padding:20px 5vw}
+.ig a{aspect-ratio:1;background:radial-gradient(#2a2412,#0a0a08);display:grid;place-items:center}.ig img{width:100%;height:100%;object-fit:cover}
+footer{padding:12vh 5vw calc(40px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--line);display:grid;gap:22px}
+.wa{background:#25D366;border-color:#25D366;color:#000;width:max-content}
+.ov{position:fixed;inset:0;background:#000d;z-index:90;display:none;place-items:center;padding:16px}.ov.on{display:grid}
+.mb{background:#0b0a08;border:1px solid var(--gold);width:min(94vw,420px);max-height:92svh;overflow:auto;position:relative}
+.mb .card{border:0}.x{position:absolute;right:8px;top:8px;z-index:2;background:#000;border:1px solid var(--line);width:36px;height:36px}
+#cart{position:fixed;top:0;right:0;bottom:0;width:min(100vw,400px);background:#0b0a08;border-left:1px solid var(--gold);z-index:95;transform:translateX(105%);transition:transform .35s;display:flex;flex-direction:column;padding:calc(16px + env(safe-area-inset-top,0px)) 16px calc(16px + env(safe-area-inset-bottom,0px))}
+#cart.on{transform:none}
+#ci{flex:1;overflow:auto;margin:14px 0}
+.ln{display:flex;gap:10px;align-items:center;border-bottom:1px solid var(--line);padding:10px 0;font-size:14px}.ln div{flex:1}
+.ln button{background:none;border:1px solid var(--line);width:28px;height:28px}
+#hang{position:fixed;top:56px;right:8px;width:64px;z-index:40;pointer-events:none;transform-origin:50% 0}
+#hang i{display:block;width:2px;margin:0 auto;background:var(--gold)}
+#hang svg,#hang img{width:64px;display:block}
+#portal{position:fixed;inset:0;background:#000;z-index:120;display:none;place-items:center;perspective:900px;opacity:0}
+.pw{position:relative;width:min(80vw,440px);aspect-ratio:1;transform-origin:50% 71%;color:var(--cream)}.pw img{width:100%}
+.pk{position:absolute;left:36%;top:64%;width:28%;height:15%;background:#000;perspective:300px}
+.fl{position:absolute;inset:0;background:var(--gold);transform-origin:50% 0}
+#toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translate(-50%,30px);background:var(--gold);color:#000;padding:10px 18px;font-weight:800;opacity:0;transition:.3s;z-index:99;pointer-events:none}#toast.on{opacity:1;transform:translate(-50%,0)}
+@media(prefers-reduced-motion:reduce){.tagI{animation:none}}
+.ad{position:relative;height:100vh;height:100svh;overflow:hidden;display:grid;place-items:center;text-align:center;background:#000}
+.ad video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ad:before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(#000a,#0002 40%,#000c)}
+.ad:after{content:"";position:absolute;inset:0;z-index:1;border-top:8vh solid #000;border-bottom:8vh solid #000;pointer-events:none}
+.ad .t{position:relative;z-index:2;padding:0 5vw}.ad h2{margin-bottom:22px}
+</style></head><body>
+
+
+<header><button class="b d" data-a="go" data-t="top" aria-label="LUMI home">LUMI</button>
+<nav><button data-a="go" data-t="shop">Shop</button><button data-a="go" data-t="lookbook">Lookbook</button><a href="#about">About</a><span id="chip">01 Home</span><button id="cb" data-a="cart">Cart (<span id="cn">0</span>)</button></nav></header>
+
+<div id="hang" aria-hidden="true"><i id="cab"></i><svg viewBox="0 0 100 52"><path d="M50 4Q58 4 58 12Q58 18 50 22V30L8 46Q4 50 10 50H90Q96 50 92 46L50 30" fill="none" stroke="#E3B23C" stroke-width="3"/></svg><img src="images/hoodie-hanger.png" alt=""></div>
+
+<section id="top"><div id="hero">
+<div class="m"><img src="images/hero-model.jpg" alt="Model wearing the full LUMI fit"></div>
+<h1 class="d logo" aria-label="LUMI">LUM<span class="tagI"><i></i><b></b></span></h1>
+<p class="d sub">Live Up</p>
+<p style="max-width:34ch;margin-bottom:26px;color:#cfc7b4">Heavy cotton, sharp cuts, gold details. Made for people who walk into a room like it was waiting for them.</p>
+<div class="row"><button class="btn f" data-a="go" data-t="shop">Shop The Drop</button><button class="btn" data-a="go" data-t="lookbook">Explore Lookbook</button></div></div></section>
+
+<section class="ad" id="ad"><video autoplay muted loop playsinline preload="metadata" poster="images/ad-poster.jpg"><source src="videos/lumi-ad.mp4" type="video/mp4"><source src="videos/lumi-ad.webm" type="video/webm"></video><div class="t"><h2 class="d">The drop is live</h2><button class="btn f" data-a="go" data-t="shop">Shop The Drop</button></div></section>
+
+<section class="pin" id="drop"><div class="st"><div class="ctr"><div class="d big" id="day">001</div><div class="d" id="dn" style="text-align:center;font-size:clamp(30px,8vw,80px);color:var(--gold)">Tease</div>
+<div class="d ph" id="ph"><span>001 Tease</span><span>010 Reveal</span><span>020 Early access</span><span>030 Drop live</span></div></div></div></section>
+
+<section class="pin" id="tl"><div class="st"><div class="tlw"><img src="images/look-1-white-tee.jpg" alt="White tee"><img src="images/look-2-black-hoodie.jpg" alt="Black hoodie"><img src="images/look-3-cargo-set.jpg" alt="Cargo set"><img src="images/look-4-full-lumi-fit.jpg" alt="Full LUMI fit"><div class="d" id="tn">White Tee</div></div></div></section>
+
+<section class="pin" id="split"><div class="st"><div class="half"><div id="sc"><div id="h3"></div></div></div><div class="half"><div id="tk"></div></div></div></section>
+
+<section class="wrap" style="padding-top:12vh"><h2 class="d">Pick a look</h2><p style="color:var(--mute);margin-top:10px">Fifteen looks. Run your finger across the hoodie and tap one.</p>
+<div class="pick"><img src="images/lumi-hoodie-big.jpg" alt="LUMI hoodie"><div class="strips" id="strips"></div></div><div class="d" id="lk"></div></section>
+
+<section id="shop" style="padding-top:12vh"><div class="wrap"><h2 class="d">Shop the drop</h2></div><div class="grid" id="grid"></div></section>
+
+<section class="pin" id="lookbook" style="--r:0"><div class="st"><div style="padding:80px 5vw 0"><h2 class="d">Lookbook</h2><p style="color:var(--mute)">Scroll and the rack turns.</p></div><div id="wc"><div id="ring"></div></div></div></section>
+
+<section class="about" id="about"><h2 class="d">Live up</h2><div><p>LUMI started in Ibadan with one question: why should the best-fitting clothes cost a flight abroad? We cut heavyweight cotton boxier, stitched it tighter, and finished it with a gold label you can feel.</p><p>Every piece is made to be worn loud or quiet. The name says it: light up, show up, live up.</p></div></section>
+
+<section><div class="wrap"><h2 class="d">Reviews</h2></div><div class="rv" style="padding-top:26px">
+<blockquote>The hoodie weight is serious. Got stopped twice in Lekki asking where I bought it.<cite>Tobi A., Lagos</cite></blockquote>
+<blockquote>Cargo pants fit exactly like the photos. Delivery to Abuja took two days.<cite>Chidera O., Abuja</cite></blockquote>
+<blockquote>The oversized tee drapes properly. I ordered a second one the same week.<cite>Zainab M., Ibadan</cite></blockquote>
+<blockquote>Two-piece set is my go-to for every outing now. Worth every naira.<cite>Emeka K., Port Harcourt</cite></blockquote></div></section>
+
+<section><div class="wrap"><h2 class="d">@lumi.liveup</h2></div><div class="ig" id="ig"></div></section>
+
+<footer><div class="d logo" style="font-size:clamp(60px,18vw,160px)">LUMI Live Up</div><p style="color:var(--mute)">Orders, sizing and delivery across Nigeria. Message us and a human answers.</p><a class="btn wa" id="waf" target="_blank" rel="noopener">Order on WhatsApp</a><p style="font-size:13px;color:var(--mute)">© 2026 LUMI – Live Up</p></footer>
+
+<div class="ov" id="md"><div class="mb"><button class="x" data-a="mx" aria-label="Close">✕</button><div id="mc"></div></div></div>
+<aside id="cart" aria-label="Cart"><div class="row" style="justify-content:space-between;align-items:center"><h2 class="d" style="font-size:36px">Your cart</h2><button class="x" style="position:static" data-a="cart" aria-label="Close cart">✕</button></div><div id="ci"></div><div class="d" id="ct" style="font-size:32px;color:var(--gold)"></div><button class="btn f" style="margin-top:12px" data-a="co">Checkout via WhatsApp</button></aside>
+<div id="portal"><div class="pw"><img src="images/lumi-hoodie-portal.png" alt=""><div class="pk"><div class="fl"></div></div></div></div>
+<div id="toast"></div>
+
+<script>
+const WA='2349047552401'; // replace with your WhatsApp number
+const $=s=>document.querySelector(s),clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),lerp=(a,b,t)=>a+(b-a)*t;
+const fmt=n=>'₦'+n.toLocaleString('en-NG'),S=['S','M','L','XL'];
+const P=[{n:'Oversized Tee',p:25000,t:'tee',c:'#F3EBD8'},{n:'LUMI Hoodie',p:55000,t:'hoodie',c:'#E3B23C'},{n:'Cargo Pants',p:48000,t:'cargo',c:'#8a8a6a'},{n:'LUMI Cap',p:18000,t:'cap',c:'#F3EBD8'},{n:'2-Piece Set',p:75000,t:'set',c:'#E3B23C'},{n:'Gold Label Tee',p:28000,t:'tee',c:'#E3B23C'},{n:'Zip Hoodie',p:62000,t:'hoodie',c:'#F3EBD8'},{n:'Cargo Shorts',p:35000,t:'shorts',c:'#8a8a6a'}].map((x,i)=>({...x,id:i+1,img:x.n.toLowerCase().replace(/[^a-z0-9]+/g,'-')+'.jpg'}));
+const art=p=>`<img src="images/${p.img}" alt="${p.n}" loading="lazy">`;
+const card=(p,l)=>`<article class="card" data-id="${p.id}"><div class="art">${art(p)}</div><h3 class="d">${l?l+' · ':''}${p.n}</h3><p class="pr">${fmt(p.p)}</p><div class="szs">${S.map(s=>`<button class="sz${s=='M'?' on':''}" data-a="sz">${s}</button>`).join('')}</div><button class="btn f" data-a="add">Add to cart</button></article>`;
+$('#grid').innerHTML=P.map(p=>card(p)).join('');
+$('#ig').innerHTML=P.slice(0,6).map(p=>`<a href="https://instagram.com/lumi.liveup" target="_blank" rel="noopener" aria-label="LUMI on Instagram">${art(p)}</a>`).join('');
+$('#tk').innerHTML=P.map(p=>`<div class="mini">${art(p)}<p>${p.n}</p></div>`).join('');
+$('#waf').href=`https://wa.me/${WA}?text=`+encodeURIComponent('Hi LUMI, I want to place an order.');
+// 3D hoodie slices
+const h3=$('#h3');h3.innerHTML='<img src="images/lumi-hoodie-3d.png" alt="LUMI hoodie"><img class="bk" src="images/lumi-hoodie-3d.png" alt="">';
+// picker
+const lk=$('#lk');$('#strips').innerHTML=Array.from({length:15},(_,i)=>`<button aria-label="Look ${String(i+1).padStart(2,'0')}" data-a="look" data-k="${i+1}"></button>`).join('');
+const sh=e=>{const b=e.target.closest('[data-k]');if(!b)return;document.querySelectorAll('.strips .h').forEach(x=>x.classList.remove('h'));b.classList.add('h');lk.textContent='Look '+String(b.dataset.k).padStart(2,'0')};
+$('#strips').addEventListener('mouseover',sh);$('#strips').addEventListener('touchstart',sh,{passive:true});$('#strips').addEventListener('focusin',sh);
+// wheel
+const W=P.slice(0,8).map((p,i)=>{const d=document.createElement('div');d.className='wi';d.innerHTML=art(p)+`<p>Look ${String(i+1).padStart(2,'0')}</p>`;$('#wc').appendChild(d);return d});
+// cart
+let cart=[];try{cart=JSON.parse(localStorage.getItem('lumi')||'[]')}catch(e){}
+const save=()=>{try{localStorage.setItem('lumi',JSON.stringify(cart))}catch(e){}};
+const tot=()=>cart.reduce((s,l)=>s+P[l.id-1].p*l.q,0);
+function rc(){$('#cn').textContent=cart.reduce((s,l)=>s+l.q,0);$('#ci').innerHTML=cart.length?cart.map((l,i)=>{const p=P[l.id-1];return `<div class="ln"><div><b>${p.n}</b><br><span style="color:var(--mute)">Size ${l.s} · ${fmt(p.p)}</span></div><button data-a="dec" data-i="${i}" aria-label="Less">−</button>${l.q}<button data-a="inc" data-i="${i}" aria-label="More">+</button><button data-a="rm" data-i="${i}" aria-label="Remove">✕</button></div>`}).join(''):'<p style="color:var(--mute)">Your cart is empty. Pick something from the drop.</p>';$('#ct').textContent='Total '+fmt(tot());save()}
+function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('on'),1600)}
+const cartEl=$('#cart');
+// portal
+const red=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const wait=ms=>new Promise(r=>setTimeout(r,ms));let busy=false;
+function jump(t){const e=t=='top'?document.body:document.getElementById(t);scrollTo({top:t=='top'?0:e.getBoundingClientRect().top+scrollY,behavior:'auto'})}
+async function go(t){if(busy)return;if(red){jump(t);return}busy=true;const o=$('#portal'),pw=$('.pw'),fl=$('.fl');o.style.display='grid';
+await o.animate([{opacity:0},{opacity:1}],{duration:280,fill:'forwards'}).finished;
+await fl.animate([{transform:'rotateX(0)'},{transform:'rotateX(-110deg)'}],{duration:600,easing:'ease-out',fill:'forwards'}).finished;
+await pw.animate([{transform:'scale(1)'},{transform:'scale(24)'}],{duration:800,easing:'cubic-bezier(.6,0,.9,.5)',fill:'forwards'}).finished;
+jump(t);await wait(120);
+await o.animate([{opacity:1},{opacity:0}],{duration:450,fill:'forwards'}).finished;
+o.style.display='none';[o,pw,fl].forEach(e=>e.getAnimations().forEach(a=>a.cancel()));busy=false}
+// clicks
+function openItem(p,l){$('#mc').innerHTML=card(p,l);$('#md').classList.add('on')}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b){if(e.target.id=='md')$('#md').classList.remove('on');return}
+const a=b.dataset.a;
+if(a=='go')go(b.dataset.t);
+else if(a=='cart')cartEl.classList.toggle('on');
+else if(a=='mx')$('#md').classList.remove('on');
+else if(a=='sz'){b.parentNode.querySelectorAll('.sz').forEach(x=>x.classList.remove('on'));b.classList.add('on')}
+else if(a=='look'){const k=+b.dataset.k;openItem(P[(k-1)%8],'Look '+String(k).padStart(2,'0'))}
+else if(a=='add'){const c=b.closest('.card'),id=+c.dataset.id,s=c.querySelector('.sz.on').textContent,l=cart.find(x=>x.id==id&&x.s==s);l?l.q++:cart.push({id,s,q:1});rc();toast('Added to cart');$('#md').classList.remove('on')}
+else if(a=='inc')cart[b.dataset.i].q++,rc();
+else if(a=='dec'){const l=cart[b.dataset.i];l.q>1?l.q--:cart.splice(b.dataset.i,1);rc()}
+else if(a=='rm')cart.splice(b.dataset.i,1),rc();
+else if(a=='co'){if(!cart.length){toast('Add an item first');return}const m='Hello LUMI, I want to order:\n'+cart.map(l=>`${l.q} x ${P[l.id-1].n} (${l.s}) - ${fmt(P[l.id-1].p*l.q)}`).join('\n')+'\nTotal: '+fmt(tot())+'\nPlease confirm availability and delivery.';window.open(`https://wa.me/${WA}?text=`+encodeURIComponent(m),'_blank')}});
+document.addEventListener('keydown',e=>{if(e.key=='Escape'){$('#md').classList.remove('on');cartEl.classList.remove('on')}});
+// scroll loop
+const prog=el=>clamp(-el.getBoundingClientRect().top/(el.offsetHeight-innerHeight));
+const ph=[...$('#ph').children],PH=[[1,'Tease'],[10,'Reveal'],[20,'Early access'],[30,'Drop live']],TL=['White Tee','Black Hoodie','Cargo Set','Full LUMI Fit'];
+const tlU=[...document.querySelectorAll('.tlw img')],hang=$('#hang'),cab=$('#cab'),tk=$('#tk'),shopEl=$('#shop'),lbEl=$('#lookbook');
+let rot=0,lastTL=-1;
+function tick(t){const vh=innerHeight,vw=innerWidth,y=scrollY,sp=clamp(y/(document.documentElement.scrollHeight-vh));
+// 2 hanger
+cab.style.height=lerp(14,150,sp)+'px';hang.style.transform=`rotate(${Math.sin(t/1000*2)*0.03}rad)`;
+// 7 counter
+const dp=prog($('#drop')),day=clamp(Math.round(1+dp*29),1,30);$('#day').textContent=String(day).padStart(3,'0');
+let ai=0;PH.forEach((q,i)=>{if(day>=q[0])ai=i});ph.forEach((s,i)=>s.classList.toggle('on',i==ai));$('#dn').textContent=PH[ai][1];
+// 6 time-lapse
+const tp=prog($('#tl'))*3;tlU.forEach((u,i)=>u.style.opacity=i==0&&tp<=0?1:clamp(1-Math.abs(tp-i)));
+const ti=Math.round(tp);if(ti!=lastTL){lastTL=ti;$('#tn').textContent=TL[ti]}
+// 3 split runway
+const sp3=prog($('#split'));tk.style.transform=`translateX(${-sp3*(tk.scrollWidth-vw)}px)`;h3.style.transform=`rotateY(${t*0.03+sp3*720}deg)`;
+// 4 wheel: rotation = distance / radius
+const R=Math.min(vw*0.34,vh*0.28,230),d=Math.max(0,-lbEl.getBoundingClientRect().top);rot+=(d/R*0.6-rot)*0.12;
+const ring=$('#ring');ring.style.width=ring.style.height=2*R+'px';
+W.forEach((el,i)=>{const a=i*Math.PI*2/W.length+rot,x=Math.cos(a)*R,yy=Math.sin(a)*R,dep=(Math.sin(a)+1)/2;el.style.transform=`translate(${x-56}px,${yy-50}px) scale(${.6+.5*dep})`;el.style.opacity=.3+.7*dep;el.style.zIndex=Math.round(dep*10)});
+// chip
+$('#chip').textContent=lbEl.getBoundingClientRect().top<vh*.5?'03 Lookbook':shopEl.getBoundingClientRect().top<vh*.5?'02 Shop':'01 Home';
+requestAnimationFrame(tick)}
+rc();requestAnimationFrame(tick);
+</script></body></html>
