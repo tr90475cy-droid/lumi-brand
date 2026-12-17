@@ -12,7 +12,7 @@ html{scroll-padding-top:env(safe-area-inset-top,0px)}
 .d{font-family:Anton,Impact,'Arial Narrow',sans-serif;text-transform:uppercase;line-height:.92;font-weight:400}
 button{font:inherit;color:inherit;cursor:pointer}
 .btn{padding:14px 22px;border:1px solid var(--gold);background:none;font-weight:800;font-size:13px;letter-spacing:.1em;text-transform:uppercase;transition:.2s}
-.btn.f,.btn:hover{background:var(--gold);color:#000}
+.btn.f{background:var(--gold);color:#000}@media(hover:hover){.btn:hover{background:var(--gold);color:#000}}
 .wrap{padding:0 5vw}
 section{position:relative}
 h2.d{font-size:clamp(44px,11vw,120px)}
@@ -103,6 +103,27 @@ footer{padding:12vh 5vw calc(40px + env(safe-area-inset-bottom,0px));border-top:
 .ad:before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(#000a,#0002 40%,#000c)}
 .ad:after{content:"";position:absolute;inset:0;z-index:1;border-top:8vh solid #000;border-bottom:8vh solid #000;pointer-events:none}
 .ad .t{position:relative;z-index:2;padding:0 5vw}.ad h2{margin-bottom:22px}
+html{overflow-x:hidden}body{overflow-x:clip}
+.btn{min-height:44px}.strips{touch-action:pan-y}.strips button{-webkit-appearance:none;padding:0}
+@media(max-width:700px){
+header{padding:10px 4vw}header .b{font-size:22px}nav{gap:12px;font-size:12px}#chip,nav a[href="#about"]{display:none}#cb{padding:8px 10px}
+#hero{padding:84px 5vw 40px;justify-content:flex-end}
+#hero .m{left:0;right:0;top:56px;bottom:auto;height:62svh;text-align:center;opacity:.55}
+#hero .m img{max-width:100%}
+#hero .row{flex-direction:column}#hero .row .btn{width:100%}
+.sub{margin-bottom:.3em}
+#hang{width:44px;right:4px;top:52px}#hang svg,#hang img{width:44px}
+.tlw img{height:62svh}
+.wi{width:84px}.wi img{width:70px}.wi p{font-size:10px}
+#wc{top:60%}
+.grid{gap:10px;padding:24px 4vw}.card{padding:8px}.card h3{font-size:17px}.sz{padding:11px 0}
+.ln button{width:36px;height:36px}
+.wa{width:100%;text-align:center;display:block;line-height:30px}
+.about{padding:10vh 5vw}.rv{padding-bottom:8vh}
+footer{padding-top:8vh}
+.ad:after{border-width:6vh}
+}
+@media(max-width:360px){nav{gap:8px}.logo{font-size:24vw}}
 </style></head><body>
 
 
@@ -220,9 +241,9 @@ const ti=Math.round(tp);if(ti!=lastTL){lastTL=ti;$('#tn').textContent=TL[ti]}
 // 3 split runway
 const sp3=prog($('#split'));tk.style.transform=`translateX(${-sp3*(tk.scrollWidth-vw)}px)`;h3.style.transform=`rotateY(${t*0.03+sp3*720}deg)`;
 // 4 wheel: rotation = distance / radius
-const R=Math.min(vw*0.34,vh*0.28,230),d=Math.max(0,-lbEl.getBoundingClientRect().top);rot+=(d/R*0.6-rot)*0.12;
+const hw=W[0].offsetWidth/2,hh=W[0].offsetHeight/2,R=Math.min(vw*0.34,vh*0.28,230),d=Math.max(0,-lbEl.getBoundingClientRect().top);rot+=(d/R*0.6-rot)*0.12;
 const ring=$('#ring');ring.style.width=ring.style.height=2*R+'px';
-W.forEach((el,i)=>{const a=i*Math.PI*2/W.length+rot,x=Math.cos(a)*R,yy=Math.sin(a)*R,dep=(Math.sin(a)+1)/2;el.style.transform=`translate(${x-56}px,${yy-50}px) scale(${.6+.5*dep})`;el.style.opacity=.3+.7*dep;el.style.zIndex=Math.round(dep*10)});
+W.forEach((el,i)=>{const a=i*Math.PI*2/W.length+rot,x=Math.cos(a)*R,yy=Math.sin(a)*R,dep=(Math.sin(a)+1)/2;el.style.transform=`translate(${x-hw}px,${yy-hh}px) scale(${.6+.5*dep})`;el.style.opacity=.3+.7*dep;el.style.zIndex=Math.round(dep*10)});
 // chip
 $('#chip').textContent=lbEl.getBoundingClientRect().top<vh*.5?'03 Lookbook':shopEl.getBoundingClientRect().top<vh*.5?'02 Shop':'01 Home';
 requestAnimationFrame(tick)}
